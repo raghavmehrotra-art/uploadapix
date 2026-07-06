@@ -1,0 +1,23 @@
+# AgentForge manifest — do not edit manually
+apiVersion: agentforge/v1
+kind: AgentManifest
+
+metadata:
+  agentId: "6c2318d8-1e7f-4d30-ac38-590875012407"
+  agentVersionId: "7c737ac1-e024-4e46-b32a-f887a251bf46"
+  slug: "fraud-investigator-agent-4"
+  name: "Fraud Investigator Agent"
+
+spec:
+  runtime:
+    llmModel: "gemini-2.5-flash"
+    environment: "docker-compose"
+  resources:
+    cpu: "0.25"
+    memory: "512Mi"
+    replicas: 1
+  healthCheck:
+    path: "/health"
+
+cost:
+  estimatedMonthlyUsd: 15.2

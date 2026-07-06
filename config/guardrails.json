@@ -1,0 +1,12 @@
+[
+  {
+    "type": "toxicity_check",
+    "config": {},
+    "enabled": true
+  },
+  {
+    "type": "relevance_check",
+    "config": {},
+    "enabled": true
+  }
+]
