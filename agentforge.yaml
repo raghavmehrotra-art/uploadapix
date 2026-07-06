@@ -3,21 +3,21 @@ apiVersion: agentforge/v1
 kind: AgentManifest
 
 metadata:
-  agentId: "6c2318d8-1e7f-4d30-ac38-590875012407"
-  agentVersionId: "7c737ac1-e024-4e46-b32a-f887a251bf46"
-  slug: "fraud-investigator-agent-4"
+  agentId: "584da8f6-87e4-4aae-8b6d-c12f1edebcd3"
+  agentVersionId: "8c5ffda4-0a87-4019-9f3f-bd8371695e48"
+  slug: "fraud-investigator-agent-6"
   name: "Fraud Investigator Agent"
 
 spec:
   runtime:
     llmModel: "gemini-2.5-flash"
-    environment: "docker-compose"
+    environment: "kubernetes"
   resources:
-    cpu: "0.25"
-    memory: "512Mi"
-    replicas: 1
+    cpu: "0.5"
+    memory: "1Gi"
+    replicas: 2
   healthCheck:
     path: "/health"
 
 cost:
-  estimatedMonthlyUsd: 15.2
+  estimatedMonthlyUsd: 46.0

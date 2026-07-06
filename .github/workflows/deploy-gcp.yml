@@ -22,14 +22,14 @@ on:
       agent_slug:
         description: "Agent slug (used as Cloud Run service name)"
         required: false
-        default: "fraud-investigator-agent-4"
+        default: "fraud-investigator-agent-6"
 
 permissions:
   contents: read
   id-token: write
 
 env:
-  SERVICE_NAME: agent-${{ inputs.agent_slug || 'fraud-investigator-agent-4' }}
+  SERVICE_NAME: agent-${{ inputs.agent_slug || 'fraud-investigator-agent-6' }}
 
 jobs:
   deploy:

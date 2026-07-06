@@ -4,7 +4,7 @@
 
 ## Overview
 
-The Fraud Investigator Agent is designed to analyze e-commerce transactions to detect and prevent fraudulent activities. It leverages advanced machine learning models to evaluate transaction contexts, identify chargeback patterns, and detect location offsets that may indicate fraudulent behavior. The agent's core loop involves receiving transaction data, analyzing it using specialized tools, and providing actionable insights to prevent fraud. The architecture includes components such as a User Interface for data input, a central Fraud Investigator Agent for processing, the Gemini-2.5-Flash LLM for context understanding, Redis Memory for state management, and specialized tools for transaction and offset analysis. The system is designed for low load, with scalability options through modular design and additional agent instances.
+The Fraud Investigator Agent is designed to analyze e-commerce transactions, detect anomalies, and prevent fraudulent activities. It leverages advanced machine learning models and specialized tools to scrutinize transaction behaviors, evaluate chargeback lists, and identify location discrepancies. The agent operates in a continuous loop where it receives transaction data, processes it using a large language model (LLM), and interacts with external tools to provide actionable insights and prevent fraud. The architecture is modular, allowing for scalability and efficient task distribution between the LLM and external tools, with Redis used for session management.
 
 ## Quick start
 
@@ -38,4 +38,4 @@ GitHub Secrets and set `DEFAULT_DEPLOYMENT_PROVIDER=gcp` in AgentForge:
 
 ## Slug
 
-`fraud-investigator-agent-4`
+`fraud-investigator-agent-6`

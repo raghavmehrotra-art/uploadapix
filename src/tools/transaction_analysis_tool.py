@@ -1,25 +1,23 @@
-from crewai.tools import BaseTool
 import structlog
+from crewai.tools import BaseTool
 
 logger = structlog.get_logger(__name__)
 
 class TransactionAnalysisTool(BaseTool):
     def analyze(self, transaction_data):
-        logger.info("Analyzing transaction data", transaction_id=transaction_data.get("transaction_id"))
-        # Placeholder for complex analysis logic
-        fraud_detected = False
-        confidence_score = 0.0
-        recommendations = []
-
-        # Example logic (to be replaced with real analysis)
-        if transaction_data.get("amount", 0) > 1000:
-            fraud_detected = True
-            confidence_score = 0.9
-            recommendations.append("Flag this transaction for manual review.")
-
-        logger.info("Transaction analysis complete", fraud_detected=fraud_detected, confidence_score=confidence_score)
+        logger.info("Analyzing transaction data", transaction_data=transaction_data)
+        # Simulate analysis logic
+        risk_score = self.calculate_risk_score(transaction_data)
+        fraud_detected = risk_score > 75
+        action_plan = "Flag for manual review and notify the user." if fraud_detected else "No action needed."
+        logger.info("Analysis complete", fraud_detected=fraud_detected, risk_score=risk_score, action_plan=action_plan)
         return {
             "fraud_detected": fraud_detected,
-            "confidence_score": confidence_score,
-            "recommendations": recommendations
+            "risk_score": risk_score,
+            "action_plan": action_plan
         }
+
+    def calculate_risk_score(self, transaction_data):
+        # Placeholder for complex risk score calculation
+        logger.debug("Calculating risk score", transaction_data=transaction_data)
+        return 85.5  # Example risk score

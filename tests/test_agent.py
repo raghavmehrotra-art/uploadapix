@@ -3,30 +3,35 @@ from unittest.mock import patch
 from src.agent.agent import FraudInvestigatorAgent
 
 @pytest.fixture
-@patch('src.tools.transaction_analysis_tool.TransactionAnalysisTool')
-@patch('src.tools.offset_detection_tool.OffsetDetectionTool')
-def fraud_investigator_agent(mock_transaction_tool, mock_offset_tool):
+@patch('litellm.completion')
+def agent(mock_llm_completion):
     return FraudInvestigatorAgent()
 
 @patch('litellm.completion')
-def test_analyze_transaction(mock_completion, fraud_investigator_agent):
-    mock_completion.return_value = {
-        'fraud_detected': True,
-        'recommendations': [
-            'Flag this transaction for manual review.',
-            'Contact the customer for verification.',
-            'Monitor future transactions from this location.'
-        ],
-        'confidence_score': 0.87
-    }
+def test_analyze_transaction(mock_llm_completion, agent):
+    mock_llm_completion.return_value = {'fraud_detected': True, 'risk_score': 85.5, 'action_plan': 'Flag for manual review and notify the user.'}
     transaction_data = {
-        'transaction_id': 'TX123456789',
+        'transaction_id': 'abc123',
+        'user_id': 'user456',
         'amount': 150.75,
         'currency': 'USD',
         'location': 'New York, NY',
-        'chargeback_history': ['TX987654321', 'TX123456788']
+        'timestamp': '2023-10-01T12:30:00Z'
     }
-    result = fraud_investigator_agent.analyze_transaction(transaction_data)
+    result = agent.analyze_transaction(transaction_data)
     assert result['fraud_detected'] is True
-    assert len(result['recommendations']) == 3
-    assert result['confidence_score'] == 0.87
+    assert result['risk_score'] == 85.5
+    assert result['action_plan'] == 'Flag for manual review and notify the user.'
+
+@patch('litellm.completion')
+def test_detect_location_offset(mock_llm_completion, agent):
+    mock_llm_completion.return_value = {'offset_detected': True, 'offset_value': 347.0, 'recommendation': 'Investigate further due to significant location discrepancy.'}
+    location_data = {
+        'transaction_id': 'xyz789',
+        'expected_location': 'San Francisco, CA',
+        'actual_location': 'Los Angeles, CA'
+    }
+    result = agent.detect_location_offset(location_data)
+    assert result['offset_detected'] is True
+    assert result['offset_value'] == 347.0
+    assert result['recommendation'] == 'Investigate further due to significant location discrepancy.'

@@ -1,26 +1,35 @@
 import pytest
 from unittest.mock import patch
 from src.tools.transaction_analysis_tool import TransactionAnalysisTool
-from src.tools.offset_detection_tool import OffsetDetectionTool
+from src.tools.fraud_detection_api import FraudDetectionAPI
+
+@pytest.fixture
+@patch('litellm.completion')
+def transaction_tool(mock_llm_completion):
+    return TransactionAnalysisTool()
+
+@pytest.fixture
+@patch('litellm.completion')
+def fraud_api(mock_llm_completion):
+    return FraudDetectionAPI()
 
 @patch('litellm.completion')
-def test_transaction_analysis_tool(mock_completion):
-    mock_completion.return_value = {
-        'suspicious': True,
-        'details': 'High risk transaction pattern detected.'
+def test_transaction_analysis_tool(mock_llm_completion, transaction_tool):
+    mock_llm_completion.return_value = {'analysis_result': 'Potential fraud detected'}
+    transaction_data = {
+        'transaction_id': 'abc123',
+        'amount': 150.75,
+        'currency': 'USD'
     }
-    tool = TransactionAnalysisTool()
-    result = tool.analyze({'amount': 150.75, 'location': 'New York, NY'})
-    assert result['suspicious'] is True
-    assert 'High risk transaction pattern detected.' in result['details']
+    result = transaction_tool.analyze(transaction_data)
+    assert result['analysis_result'] == 'Potential fraud detected'
 
 @patch('litellm.completion')
-def test_offset_detection_tool(mock_completion):
-    mock_completion.return_value = {
-        'offset_detected': True,
-        'details': 'Location offset anomaly detected.'
+def test_fraud_detection_api(mock_llm_completion, fraud_api):
+    mock_llm_completion.return_value = {'fraud_confirmed': True}
+    transaction_data = {
+        'transaction_id': 'abc123',
+        'user_id': 'user456'
     }
-    tool = OffsetDetectionTool()
-    result = tool.detect({'location': 'New York, NY'})
-    assert result['offset_detected'] is True
-    assert 'Location offset anomaly detected.' in result['details']
+    result = fraud_api.confirm_fraud(transaction_data)
+    assert result['fraud_confirmed'] is True

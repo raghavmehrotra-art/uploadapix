@@ -9,7 +9,7 @@ COPY src/ ./src/
 COPY config/ ./config/
 
 ENV PORT=8080
-ENV AGENT_SLUG=fraud-investigator-agent-4
+ENV AGENT_SLUG=fraud-investigator-agent-6
 
 EXPOSE 8080
 

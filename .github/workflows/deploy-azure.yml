@@ -19,18 +19,18 @@ on:
       agent_slug:
         description: "Agent slug (informational)"
         required: false
-        default: "fraud-investigator-agent-4"
+        default: "fraud-investigator-agent-6"
       container_app_name:
         description: "Azure Container App name (max 32 chars)"
         required: false
-        default: "agent-fraud-investigator-agent-4"
+        default: "agent-fraud-investigator-agent-6"
 
 permissions:
   contents: read
   id-token: write  # Required for OIDC login
 
 env:
-  APP_NAME: ${{ inputs.container_app_name || 'agent-fraud-investigator-agent-4' }}
+  APP_NAME: ${{ inputs.container_app_name || 'agent-fraud-investigator-agent-6' }}
 
 jobs:
   deploy:

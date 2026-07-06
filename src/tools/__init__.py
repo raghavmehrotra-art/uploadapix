@@ -1,7 +1,4 @@
 from .transaction_analysis_tool import TransactionAnalysisTool
-from .offset_detection_tool import OffsetDetectionTool
+from .fraud_detection_api import FraudDetectionAPI
 
-__all__ = [
-    "TransactionAnalysisTool",
-    "OffsetDetectionTool",
-]
+__all__ = ["TransactionAnalysisTool", "FraudDetectionAPI"]

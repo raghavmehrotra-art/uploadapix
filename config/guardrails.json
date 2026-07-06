@@ -1,11 +1,23 @@
 [
   {
+    "type": "pii_detection",
+    "config": {
+      "action": "redact"
+    },
+    "enabled": true
+  },
+  {
     "type": "toxicity_check",
     "config": {},
     "enabled": true
   },
   {
     "type": "relevance_check",
+    "config": {},
+    "enabled": true
+  },
+  {
+    "type": "prompt_injection_check",
     "config": {},
     "enabled": true
   }
