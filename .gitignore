@@ -5,3 +5,5 @@ __pycache__/
 .code_index/
 .env*
 !.env.example
+.vulnerabilityx_venv
+*.pyo
